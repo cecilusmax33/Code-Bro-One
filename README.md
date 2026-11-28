@@ -25,3 +25,51 @@ Design blueprint for **Code Bro One**, an autonomous multi-agent software develo
 ## Provenance
 
 Produced in a Gemini session (linked at the top of the blueprint document) and exported as Word/PDF. This repo holds the Markdown conversion so the text is searchable and version-controlled; the original `.docx` and `.pdf` binaries are unchanged in the owner's files.
+
+## Visual overview
+
+### Project layout
+
+```mermaid
+flowchart TD
+    USER["Developer"] --> ORCH["Orchestrator - supervisory LLM"]
+    ORCH --> ARCH["Architect agent"]
+    ORCH --> BUILD["Builder agent"]
+    ORCH --> STYLE["Stylist agent"]
+    ORCH --> DEBUG["Debugger agent"]
+    ORCH --> DEPLOY["Deployer agent"]
+    ARCH --> CTX["Shared context - SQLite plus vector DB"]
+    BUILD --> CTX
+    DEBUG --> CTX
+    DEPLOY --> PWN["PwnBox sandbox deploys"]
+    STUDIO["Companion Launch Studio"] --> ORCH
+```
+
+### Mindmap
+
+```mermaid
+mindmap
+  root((Code Bro One))
+    Concept
+      Autonomous SDLC platform
+      Multi-agent council
+    Council
+      Orchestrator
+      Architect
+      Builder
+      Stylist
+      Debugger
+      Deployer
+    Foundations
+      SQLite plus vector context
+      PwnBox sandboxes
+      Launch Studio
+    Status
+      Technical blueprint
+      Markdown conversion of the original design
+```
+
+### Screenshots and artwork
+
+This repository is a design blueprint (Markdown converted from the original document) - there is no running UI to screenshot. The diagrams above are the visual overview: the agent council layout from the blueprint itself.
+
